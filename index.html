@@ -1,0 +1,3288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIVEXO Academy — Python Interactivo en 10 Días</title>
+  <meta name="description" content="Aprende Python desde cero en 10 días con explicaciones en español, traductor de código línea por línea, tutor parlante interactivo y exámenes prácticos." />
+  <meta name="keywords" content="aprender python, curso python en español, python interactivo, sintaxis python, tutor python, NIVEXO Academy" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NIVEXO Academy — Python Interactivo en 10 Días" />
+  <meta property="og:description" content="Domina Python paso a paso con ejemplos reales, explicación de cada palabra clave en español y un inspector de código con tutor parlante." />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="NIVEXO Academy" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="NIVEXO Academy — Python Interactivo en 10 Días" />
+  <meta name="twitter:description" content="Aprende Python paso a paso en 10 días con inspector de código línea por línea y tutor interactivo." />
+
+  <!-- Favicon SVG limpio -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%233b82f6' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='26' fill='%23f0f6fc'%3ENX%3C/text%3E%3C/svg%3E" />
+
+  <!-- Datos Estructurados JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "NIVEXO Academy",
+    "description": "Plataforma educativa interactiva para aprender programación en Python en 10 días con traducción literal al español e inspector de código."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-canvas: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f3f4f6;
+      --bg-code: #0a0e14;
+      --border-hairline: rgba(13, 17, 23, 0.18);
+      --border-strong: rgba(13, 17, 23, 0.35);
+      --text-primary: #0d1117;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --accent-blue-soft: rgba(37, 99, 235, 0.14);
+      --accent-emerald: #059669;
+      --accent-emerald-soft: rgba(5, 150, 105, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.14);
+      --accent-red: #ef4444;
+      --accent-red-soft: rgba(239, 68, 68, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 15px;
+      line-height: 1.6;
+      letter-spacing: 0.008em;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 28px;
+      }
+    }
+
+    /* Header fijo compacto (<= 15% altura móvil) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(243, 244, 246, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 60px;
+      padding: 8px 0;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--accent-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    @media (max-width: 639px) {
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .header-nav {
+        display: flex;
+      }
+    }
+
+    .nav-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .progress-compact {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .progress-label {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 64px;
+      height: 6px;
+      background-color: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 640px) {
+      .progress-track {
+        width: 96px;
+      }
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-emerald));
+      border-radius: 999px;
+      transition: width 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-sound {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-sound:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .btn-sound[aria-pressed="true"] {
+      border-color: rgba(16, 185, 129, 0.45);
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--accent-emerald);
+    }
+
+    .btn-sound-text {
+      display: none;
+    }
+
+    @media (min-width: 520px) {
+      .btn-sound-text {
+        display: inline;
+      }
+    }
+
+    /* Hero introductorio conciso */
+    .hero {
+      padding: 28px 0 22px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        padding: 40px 0 32px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 20px;
+      align-items: end;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.45fr 0.55fr;
+        gap: 32px;
+      }
+    }
+
+    .hero-kicker {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin: 0 0 8px;
+    }
+
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--text-primary);
+    }
+
+    .hero-desc {
+      margin: 0;
+      max-width: 64ch;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 900px) {
+      .hero-cta-group {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Botones estándar >= 44px */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-emerald {
+      background-color: var(--accent-emerald);
+      color: #062118;
+    }
+
+    .btn-emerald:hover {
+      background-color: #0ea472;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-elevated);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Secciones */
+    .module-section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .module-section {
+        padding: 48px 0;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .section-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 14px;
+      max-width: 65ch;
+    }
+
+    /* Selector de 10 días (scroll horizontal móvil, grid en escritorio) */
+    .days-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    @media (min-width: 1024px) {
+      .days-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+    }
+
+    .day-tab {
+      scroll-snap-align: start;
+      min-width: 178px;
+      min-height: 58px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    @media (min-width: 1024px) {
+      .day-tab {
+        min-width: 0;
+      }
+    }
+
+    .day-tab:hover {
+      background-color: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .day-tab.is-active {
+      background-color: rgba(59, 130, 246, 0.12);
+      border-color: var(--accent-blue);
+    }
+
+    .day-tab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .day-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .day-tab.is-completed .day-num {
+      color: var(--accent-emerald);
+    }
+
+    .day-check {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-emerald);
+      display: none;
+    }
+
+    .day-tab.is-completed .day-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .day-topic {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* Tarjeta principal del Día */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 26px;
+      }
+    }
+
+    .day-layout {
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .day-layout {
+        grid-template-columns: 1.12fr 0.88fr;
+        align-items: start;
+      }
+    }
+
+    .day-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .day-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .day-heading {
+      margin: 4px 0 0;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    /* Bloque de código */
+    .code-panel {
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .code-filename {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: var(--radius-sm);
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-primary);
+      tab-size: 4;
+    }
+
+    .code-line {
+      display: flex;
+      gap: 14px;
+      min-width: max-content;
+    }
+
+    .ln {
+      user-select: none;
+      color: var(--text-muted);
+      width: 24px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* Syntax highlight tokens */
+    .tok-kw { color: #60a5fa; font-weight: 600; }
+    .tok-fn { color: #34d399; }
+    .tok-str { color: #fbbf24; }
+    .tok-num { color: #c084fc; }
+    .tok-com { color: #6e7681; font-style: italic; }
+    .tok-op { color: #93c5fd; }
+
+    /* Reto práctico rápido */
+    .challenge-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background-color: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .challenge-title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-emerald);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .challenge-text {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .challenge-hint {
+      margin: 12px 0 0;
+      padding-top: 12px;
+      border-top: 1px solid rgba(16, 185, 129, 0.2);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .challenge-hint.is-open {
+      display: block;
+    }
+
+    /* Traducción literal y símbolos */
+    .glossary-title {
+      margin: 0 0 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .glossary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .glossary-item {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .glossary-item-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .glossary-token {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-blue);
+    }
+
+    .glossary-literal {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-emerald);
+    }
+
+    .glossary-why {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* MÓDULO 2: Inspector + Avatar */
+    .inspector-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .inspector-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+        align-items: stretch;
+      }
+    }
+
+    .editor-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .editor-wrap {
+      display: flex;
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 270px;
+    }
+
+    .editor-gutter {
+      width: 42px;
+      padding: 14px 8px;
+      background-color: var(--bg-elevated);
+      border-right: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      text-align: right;
+      user-select: none;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .code-textarea {
+      width: 100%;
+      min-height: 270px;
+      padding: 14px;
+      border: none;
+      resize: vertical;
+      background-color: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.65;
+      tab-size: 4;
+      outline: none;
+    }
+
+    .editor-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Avatar Tutor Card */
+    .avatar-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .avatar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding: 18px 12px;
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 50% 35%, rgba(59, 130, 246, 0.14), rgba(13, 17, 23, 0.7) 72%);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .avatar-svg {
+      width: 156px;
+      height: 156px;
+      display: block;
+    }
+
+    /* Animación natural de parpadeo en SVG */
+    .avatar-eyelid {
+      transform-origin: center;
+      animation: tutorBlink 4.6s infinite;
+    }
+
+    @keyframes tutorBlink {
+      0%, 94%, 100% { transform: scaleY(0); }
+      97% { transform: scaleY(1); }
+    }
+
+    .avatar-status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .avatar-status-row.is-speaking {
+      color: var(--accent-emerald);
+    }
+
+    .avatar-status-row.is-error {
+      color: var(--accent-amber);
+    }
+
+    .avatar-speech-box {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      min-height: 82px;
+    }
+
+    .avatar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Resultados línea por línea */
+    .analysis-output {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .analysis-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-canvas);
+    }
+
+    .analysis-summary.is-ok {
+      border-color: rgba(16, 185, 129, 0.38);
+      background-color: rgba(16, 185, 129, 0.08);
+    }
+
+    .analysis-summary.has-errors {
+      border-color: rgba(245, 158, 11, 0.45);
+      background-color: rgba(245, 158, 11, 0.08);
+    }
+
+    .summary-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .summary-stats {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .line-cards {
+      display: grid;
+      gap: 10px;
+    }
+
+    .line-card {
+      display: grid;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+    }
+
+    @media (min-width: 768px) {
+      .line-card {
+        grid-template-columns: 76px 1fr 1.3fr;
+        align-items: center;
+        gap: 16px;
+      }
+    }
+
+    .line-card.is-error {
+      border-color: rgba(239, 68, 68, 0.45);
+      background-color: rgba(239, 68, 68, 0.06);
+    }
+
+    .line-card.is-warning {
+      border-color: rgba(245, 158, 11, 0.4);
+      background-color: rgba(245, 158, 11, 0.05);
+    }
+
+    .line-badge-col {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .line-code-col {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .line-explain-col {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .line-state-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .state-ok { color: var(--accent-emerald); }
+    .state-info { color: var(--accent-blue); }
+    .state-err { color: var(--accent-red); }
+    .state-warn { color: var(--accent-amber); }
+
+    /* MÓDULO 3: Examen / Quiz */
+    .quiz-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-card {
+        padding: 28px;
+      }
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .quiz-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .quiz-question-title {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      text-wrap: balance;
+    }
+
+    .quiz-code-snippet {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      background-color: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text-primary);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .quiz-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .quiz-option {
+      min-height: 52px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      text-align: left;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background-color: var(--accent-blue-soft);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+    }
+
+    .quiz-option.is-correct {
+      border-color: var(--accent-emerald);
+      background-color: var(--accent-emerald-soft);
+      color: #ecfdf5;
+    }
+
+    .quiz-option.is-wrong {
+      border-color: var(--accent-red);
+      background-color: var(--accent-red-soft);
+      color: #fef2f2;
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .quiz-feedback {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      display: none;
+    }
+
+    .quiz-feedback.is-visible {
+      display: block;
+    }
+
+    .quiz-feedback.is-correct {
+      background-color: var(--accent-emerald-soft);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .quiz-feedback.is-wrong {
+      background-color: var(--accent-red-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .quiz-feedback-head {
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quiz-feedback-body {
+      margin: 0 0 14px;
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .quiz-summary-panel {
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .quiz-final-score {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--accent-emerald);
+      margin: 8px 0;
+    }
+
+    /* Footer minimalista */
+    .site-footer {
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Sticky -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#ruta-aprendizaje" class="brand-link" aria-label="NIVEXO Academy — Python Interactivo">
+        <span class="brand-mark" aria-hidden="true">NX</span>
+        <span class="brand-title">NIVEXO Academy <span class="brand-sub">— Python Interactivo</span></span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <a href="#ruta-aprendizaje" class="nav-link">Ruta 10 Días</a>
+        <a href="#inspector-tutor" class="nav-link">Tutor e Inspector</a>
+        <a href="#modo-examen" class="nav-link">Examen Práctico</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="progress-compact" title="Progreso del curso de 10 días">
+          <span class="progress-label" id="headerProgressText">0 / 10 días</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="headerProgressBar">
+            <div class="progress-fill" id="headerProgressFill"></div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-sound" id="soundToggleBtn" aria-pressed="true" aria-label="Activar o silenciar voz del tutor">
+          <svg id="soundIconOn" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <span class="btn-sound-text" id="soundBtnLabel">Voz activa</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero breve y directo -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">Curso interactivo en español · 10 módulos progresivos</p>
+          <h1 class="hero-title">Entiende cada línea de Python sin adivinar qué significa</h1>
+          <p class="hero-desc">
+            Recorre 10 días prácticos de menor a mayor dificultad, traduce cada palabra clave al español, analiza tu propio código con nuestro tutor parlante y valida lo aprendido al instante.
+          </p>
+        </div>
+        <div class="hero-cta-group">
+          <a href="#inspector-tutor" class="btn btn-primary">Abrir Inspector</a>
+          <button type="button" class="btn btn-emerald" id="heroQuizBtn">Ponerme a prueba</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 1: Ruta de Aprendizaje Paso a Paso -->
+    <section id="ruta-aprendizaje" class="module-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">01. Ruta de aprendizaje en 10 días</h2>
+            <p class="section-subtitle">Selecciona un día para ver un ejemplo real, el significado exacto de cada palabra y símbolo, y un reto práctico directo.</p>
+          </div>
+        </div>
+
+        <div class="days-strip" id="daysStrip" role="tablist" aria-label="Selector de los 10 días del curso"></div>
+
+        <article class="card" id="dayContentCard" aria-live="polite">
+          <div class="day-header-row">
+            <div>
+              <div class="day-meta" id="dayMeta"></div>
+              <h3 class="day-heading" id="dayHeading"></h3>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="markCompleteBtn">Marcar día completado</button>
+          </div>
+
+          <div class="day-layout">
+            <div>
+              <div class="code-panel">
+                <div class="code-toolbar">
+                  <span class="code-filename" id="dayFilename"></span>
+                  <div class="code-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" id="copyDayCodeBtn">Copiar</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="sendToInspectorBtn">Analizar con el Tutor</button>
+                  </div>
+                </div>
+                <pre class="code-pre" id="dayCodeBlock"></pre>
+              </div>
+
+              <div class="challenge-box">
+                <h4 class="challenge-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  Reto práctico rápido
+                </h4>
+                <p class="challenge-text" id="dayChallengeText"></p>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button type="button" class="btn btn-secondary btn-sm" id="toggleHintBtn">Ver pista</button>
+                  <button type="button" class="btn btn-emerald btn-sm" id="dayToQuizBtn">Ponerme a prueba en este día</button>
+                </div>
+                <div class="challenge-hint" id="dayChallengeHint"></div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="glossary-title">Traducción al español y función de cada símbolo</h4>
+              <div class="glossary-list" id="dayGlossaryList"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2: Avatar Tutor Parlante + Inspector de Código -->
+    <section id="inspector-tutor" class="module-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">02. Tutor parlante e inspector de código</h2>
+            <p class="section-subtitle">Pega cualquier fragmento de Python o carga un ejemplo. El motor revisa errores comunes y el tutor explica cada línea en español y en voz alta.</p>
+          </div>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="card editor-shell">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <label for="codeEditorInput" style="font-weight:700; font-size:15px;">Tu código Python</label>
+              <span style="font-size:12.5px; color:var(--text-muted); font-family:var(--font-mono);" id="editorLineCount">1 línea</span>
+            </div>
+
+            <div class="editor-wrap">
+              <div class="editor-gutter" id="editorGutter" aria-hidden="true">1</div>
+              <textarea
+                id="codeEditorInput"
+                class="code-textarea"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                aria-label="Editor de código Python"
+                placeholder="Escribe o pega aquí tu código Python..."
+              ></textarea>
+            </div>
+
+            <div class="editor-controls">
+              <button type="button" class="btn btn-primary" id="analyzeCodeBtn">Analizar y Explicar Línea por Línea</button>
+              <button type="button" class="btn btn-secondary" id="loadDayExampleBtn">Cargar ejemplo del día</button>
+              <button type="button" class="btn btn-ghost" id="loadBugExampleBtn">Probar código con error</button>
+              <button type="button" class="btn btn-ghost" id="clearEditorBtn">Limpiar</button>
+            </div>
+          </div>
+
+          <!-- Avatar Tutor SVG -->
+          <aside class="avatar-card" aria-label="Tutor virtual NIVEXO">
+            <div class="avatar-stage">
+              <svg class="avatar-svg" viewBox="0 0 180 180" role="img" aria-label="Ilustración del Tutor NIVEXO">
+                <defs>
+                  <linearGradient id="suitGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1e293b" />
+                    <stop offset="100%" stop-color="#0f172a" />
+                  </linearGradient>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f3c6a5" />
+                    <stop offset="100%" stop-color="#e3ad87" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Aura circular sutil -->
+                <circle cx="90" cy="90" r="82" fill="#0d1117" stroke="#30363d" stroke-width="2" />
+                <circle id="avatarRing" cx="90" cy="90" r="78" fill="none" stroke="#3b82f6" stroke-width="2" stroke-opacity="0.35" />
+
+                <!-- Hombros / Chaqueta -->
+                <path d="M36 162 C38 132, 60 124, 90 124 C120 124, 142 132, 144 162 Z" fill="url(#suitGrad)" />
+                <path d="M74 124 L90 144 L106 124" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Cuello -->
+                <rect x="78" y="108" width="24" height="22" rx="8" fill="#d99f77" />
+
+                <!-- Cabello posterior -->
+                <path d="M48 76 C48 42, 132 42, 132 76 L132 90 L48 90 Z" fill="#1e2430" />
+
+                <!-- Orejas -->
+                <ellipse cx="48" cy="84" rx="7" ry="10" fill="#e3ad87" />
+                <ellipse cx="132" cy="84" rx="7" ry="10" fill="#e3ad87" />
+
+                <!-- Rostro -->
+                <rect x="52" y="46" width="76" height="72" rx="36" fill="url(#skinGrad)" />
+
+                <!-- Cabello frontal -->
+                <path d="M50 72 C52 44, 78 36, 98 38 C118 40, 130 54, 130 72 C122 58, 108 54, 88 55 C72 56, 58 62, 50 72 Z" fill="#161b22" />
+
+                <!-- Cejas -->
+                <path id="browLeft" d="M64 70 Q72 67 80 70" fill="none" stroke="#1e2430" stroke-width="3" stroke-linecap="round" />
+                <path id="browRight" d="M100 70 Q108 67 116 70" fill="none" stroke="#1e2430" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Ojos -->
+                <g id="eyesGroup">
+                  <circle cx="72" cy="82" r="5" fill="#0d1117" />
+                  <circle cx="73.5" cy="80.5" r="1.6" fill="#ffffff" />
+                  <circle cx="108" cy="82" r="5" fill="#0d1117" />
+                  <circle cx="109.5" cy="80.5" r="1.6" fill="#ffffff" />
+
+                  <!-- Párpados para parpadeo -->
+                  <rect class="avatar-eyelid" x="65" y="76" width="14" height="12" rx="4" fill="#e9b896" />
+                  <rect class="avatar-eyelid" x="101" y="76" width="14" height="12" rx="4" fill="#e9b896" />
+                </g>
+
+                <!-- Gafas limpias -->
+                <rect x="60" y="73" width="24" height="17" rx="5" fill="none" stroke="#3b82f6" stroke-width="2.2" />
+                <rect x="96" y="73" width="24" height="17" rx="5" fill="none" stroke="#3b82f6" stroke-width="2.2" />
+                <line x1="84" y1="81" x2="96" y2="81" stroke="#3b82f6" stroke-width="2.2" />
+
+                <!-- Nariz -->
+                <path d="M90 83 L88 94 L93 95" fill="none" stroke="#c88d65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+                <!-- Boca animada por JS -->
+                <g id="avatarMouthGroup">
+                  <!-- Reposo (sonrisa sutil) -->
+                  <path id="mouthRest" d="M79 103 Q90 110 101 103" fill="none" stroke="#7c3a2d" stroke-width="3" stroke-linecap="round" />
+                  <!-- Hablando abierta -->
+                  <ellipse id="mouthOpen" cx="90" cy="105" rx="9" ry="5" fill="#7c3a2d" style="display:none;" />
+                  <ellipse id="mouthTongue" cx="90" cy="107" rx="5" ry="2.2" fill="#e07a6e" style="display:none;" />
+                </g>
+              </svg>
+
+              <div class="avatar-status-row" id="avatarStatusRow">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="avatarStatusText">Listo para analizar tu código</span>
+              </div>
+            </div>
+
+            <div class="avatar-speech-box" id="avatarSpeechText">
+              Presiona <strong>"Analizar y Explicar Línea por Línea"</strong> para revisar tu código y escuchar la explicación en español.
+            </div>
+
+            <div class="avatar-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="replaySpeechBtn" style="flex:1;">Repetir voz</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="stopSpeechBtn" style="flex:1;">Detener voz</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="analysis-output" id="analysisOutput" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3: Modo Examen / Quiz Interactivo -->
+    <section id="modo-examen" class="module-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">03. Examen práctico interactivo</h2>
+            <p class="section-subtitle">Pon a prueba lo aprendido con preguntas dinámicas basadas en el día seleccionado y escucha la retroalimentación del tutor.</p>
+          </div>
+          <button type="button" class="btn btn-emerald" id="startQuizBtn">Ponerme a prueba</button>
+        </div>
+
+        <div class="quiz-card" id="quizContainer">
+          <div class="quiz-topbar">
+            <div>
+              <strong id="quizDayTitle">Examen del Día 1</strong>
+              <span class="quiz-meta" id="quizProgressMeta" style="margin-left:10px;">Pregunta 1 de 4</span>
+            </div>
+            <div class="quiz-meta" id="quizScoreMeta">Puntaje: 0 / 0</div>
+          </div>
+
+          <div id="quizQuestionArea">
+            <h3 class="quiz-question-title" id="quizQuestionText"></h3>
+            <pre class="quiz-code-snippet" id="quizCodeSnippet" style="display:none;"></pre>
+            <div class="quiz-options" id="quizOptions"></div>
+
+            <div class="quiz-feedback" id="quizFeedback" aria-live="polite">
+              <div class="quiz-feedback-head" id="quizFeedbackHead"></div>
+              <p class="quiz-feedback-body" id="quizFeedbackBody"></p>
+              <button type="button" class="btn btn-primary btn-sm" id="quizNextBtn">Siguiente pregunta</button>
+            </div>
+          </div>
+
+          <div class="quiz-summary-panel" id="quizSummaryPanel" style="display:none;">
+            <p style="margin:0; color:var(--text-secondary); font-size:14px;">Resultado final de esta ronda</p>
+            <div class="quiz-final-score" id="quizFinalScore">0 / 4</div>
+            <p id="quizFinalMessage" style="max-width:54ch; margin:0 auto 20px; color:var(--text-secondary);"></p>
+            <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+              <button type="button" class="btn btn-primary" id="quizRetryBtn">Repetir examen de este día</button>
+              <button type="button" class="btn btn-secondary" id="quizNextDayBtn">Pasar al siguiente día</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>NIVEXO Academy — Python Interactivo en 10 Días</span>
+      <span>Aprendizaje práctico sin dependencias externas</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         BASE DE DATOS DEL CURSO: 10 DÍAS DE MENOS A MÁS
+         ========================================================= */
+      var COURSE_DAYS = [
+        {
+          day: 1,
+          shortTopic: 'Variables, comillas y = vs ==',
+          title: 'Día 1: Variables, comillas y la diferencia entre = y ==',
+          level: 'Nivel Inicial',
+          duration: '15 min',
+          filename: 'dia_01_variables.py',
+          code: [
+            '# Guardamos datos en variables usando un solo signo =',
+            'nombre = "Lucía"',
+            'edad = 24',
+            'meta_dias = 10',
+            '',
+            '# Comparamos valores usando doble signo ==',
+            'es_adulto = edad >= 18',
+            'tiene_meta_exacta = meta_dias == 10',
+            '',
+            'print(f"Hola {nombre}, tienes {edad} años.")',
+            'print("¿Es mayor de edad?", es_adulto)',
+            'print("¿Meta de 10 días?", tiene_meta_exacta)'
+          ].join('\n'),
+          glossary: [
+            { token: 'nombre = "Lucía"', literal: 'Asignar texto', why: 'Un solo = guarda el valor de la derecha dentro de la variable de la izquierda.' },
+            { token: '"Lucía"', literal: 'Comillas dobles o simples', why: 'Indican que el contenido es texto literal (string) y no el nombre de una variable.' },
+            { token: '==', literal: 'Es igual a (comparación)', why: 'Dos signos == no guardan datos; preguntan si dos valores son iguales y devuelven True o False.' },
+            { token: 'print(...)', literal: 'Imprimir / Mostrar en pantalla', why: 'Los paréntesis () entregan a print los datos que debe mostrar en la consola.' },
+            { token: 'f"Hola {nombre}"', literal: 'Texto con formato (f-string)', why: 'La letra f antes de las comillas permite insertar variables dentro de llaves {}.' },
+            { token: '# comentario', literal: 'Nota para humanos', why: 'Python ignora todo lo que empieza con #; sirve para documentar el código.' }
+          ],
+          challenge: 'Cambia el valor de la variable edad a 15 y agrega una comparación con == para comprobar si edad es exactamente igual a 15.',
+          hint: 'Escribe edad = 15 en la línea 3 y añade prueba = edad == 15 antes del último print().'
+        },
+        {
+          day: 2,
+          shortTopic: 'Decisiones if / elif / else y :',
+          title: 'Día 2: Tomar decisiones con if, elif, else y dos puntos :',
+          level: 'Nivel Inicial',
+          duration: '20 min',
+          filename: 'dia_02_decisiones.py',
+          code: [
+            'nota_examen = 86',
+            'asistencia = 92',
+            '',
+            'if nota_examen >= 90 and asistencia >= 80:',
+            '    print("Resultado: Sobresaliente")',
+            'elif nota_examen >= 70:',
+            '    print("Resultado: Aprobado con buen nivel")',
+            'else:',
+            '    print("Resultado: Necesita repaso")',
+            '',
+            'print("Evaluación finalizada.")'
+          ].join('\n'),
+          glossary: [
+            { token: 'if', literal: 'Si (condición)...', why: 'Evalúa si una condición es verdadera para ejecutar el bloque indentado debajo.' },
+            { token: 'elif', literal: 'Si no, si (else if)...', why: 'Comprueba una segunda condición solo cuando el if anterior resultó falso.' },
+            { token: 'else:', literal: 'De lo contrario / Si nada se cumplió', why: 'Se ejecuta únicamente si ninguna de las condiciones anteriores fue verdadera.' },
+            { token: ': (dos puntos)', literal: 'Aquí empieza el bloque', why: 'Obligatorio al final de if, elif y else; avisa a Python que las siguientes líneas pertenecen a esa decisión.' },
+            { token: '4 espacios (sangría)', literal: 'Código dentro de la decisión', why: 'Python usa la sangría para saber qué líneas dependen del if y cuáles van fuera.' },
+            { token: 'and', literal: 'Y lógico', why: 'Exige que tanto la condición izquierda como la derecha sean verdaderas.' }
+          ],
+          challenge: 'Agrega un elif intermedio para notas mayores o iguales a 85 que imprima "Resultado: Muy bien".',
+          hint: 'Coloca elif nota_examen >= 85: antes de elif nota_examen >= 70: respetando los dos puntos y los 4 espacios.'
+        },
+        {
+          day: 3,
+          shortTopic: 'Listas [] y Diccionarios {}',
+          title: 'Día 3: Listas [] ordenadas y Diccionarios {} clave-valor',
+          level: 'Fundamentos',
+          duration: '20 min',
+          filename: 'dia_03_colecciones.py',
+          code: [
+            '# Lista: colección ordenada entre corchetes []',
+            'lenguajes = ["Python", "SQL", "HTML"]',
+            'lenguajes.append("JavaScript")',
+            '',
+            '# Diccionario: pares clave-valor entre llaves {}',
+            'estudiante = {',
+            '    "nombre": "Mateo",',
+            '    "dia_actual": 3,',
+            '    "activo": True',
+            '}',
+            '',
+            'print("Primer lenguaje:", lenguajes[0])',
+            'print("Estudiante:", estudiante["nombre"])'
+          ].join('\n'),
+          glossary: [
+            { token: '[...]', literal: 'Corchetes de Lista', why: 'Crean una lista ordenada donde cada elemento ocupa una posición numérica desde el 0.' },
+            { token: '.append(...)', literal: 'Añadir al final', why: 'Agrega un nuevo elemento al final de la lista existente.' },
+            { token: '{clave: valor}', literal: 'Llaves de Diccionario', why: 'Asocian un nombre (clave) con un dato (valor), separados por dos puntos : y comas.' },
+            { token: 'lenguajes[0]', literal: 'Posición cero', why: 'En programación se empieza a contar desde 0; [0] obtiene el primer elemento.' },
+            { token: 'estudiante["nombre"]', literal: 'Buscar por clave', why: 'Usa corchetes con el nombre exacto de la clave para extraer su valor.' },
+            { token: 'True', literal: 'Verdadero (booleano)', why: 'Se escribe con T mayúscula inicial y sin comillas.' }
+          ],
+          challenge: 'Agrega una clave "ciudad" al diccionario estudiante e imprime su valor junto con el último lenguaje de la lista.',
+          hint: 'Dentro de {}, agrega "ciudad": "Madrid", y luego accede con estudiante["ciudad"].'
+        },
+        {
+          day: 4,
+          shortTopic: 'Bucles for y while',
+          title: 'Día 4: Repetir tareas automáticamente con for y while',
+          level: 'Fundamentos',
+          duration: '25 min',
+          filename: 'dia_04_bucles.py',
+          code: [
+            'precios = [12, 25, 40]',
+            'total = 0',
+            '',
+            'for precio in precios:',
+            '    total = total + precio',
+            '    print(f"Sumando ${precio}, acumulado: ${total}")',
+            '',
+            'intentos = 3',
+            'while intentos > 0:',
+            '    print("Intentos restantes:", intentos)',
+            '    intentos = intentos - 1',
+            'print("Proceso terminado.")'
+          ].join('\n'),
+          glossary: [
+            { token: 'for ... in ...:', literal: 'Para cada elemento en...', why: 'Recorre uno por uno todos los elementos de una lista o rango sin repetir código.' },
+            { token: 'while ...:', literal: 'Mientras se cumpla...', why: 'Repite el bloque mientras la condición siga siendo verdadera.' },
+            { token: 'intentos = intentos - 1', literal: 'Restar 1 al contador', why: 'Evita un bucle infinito asegurando que la condición llegue a ser falsa.' },
+            { token: ': y sangría', literal: 'Cuerpo del bucle', why: 'Indican exactamente qué instrucciones se repiten en cada vuelta.' }
+          ],
+          challenge: 'Cambia la lista precios para incluir un cuarto valor y modifica el while para que cuente desde 5 hasta 1.',
+          hint: 'Usa precios = [12, 25, 40, 15] e inicializa intentos = 5.'
+        },
+        {
+          day: 5,
+          shortTopic: 'Funciones def y return',
+          title: 'Día 5: Crear bloques reutilizables con def y return',
+          level: 'Intermedio',
+          duration: '25 min',
+          filename: 'dia_05_funciones.py',
+          code: [
+            'def calcular_descuento(precio, porcentaje):',
+            '    ahorro = precio * (porcentaje / 100)',
+            '    precio_final = precio - ahorro',
+            '    return precio_final',
+            '',
+            'monto_1 = calcular_descuento(100, 15)',
+            'monto_2 = calcular_descuento(250, 20)',
+            '',
+            'print("Total producto 1:", monto_1)',
+            'print("Total producto 2:", monto_2)'
+          ].join('\n'),
+          glossary: [
+            { token: 'def', literal: 'Definir (función)', why: 'Crea una herramienta reutilizable con un nombre propio para no repetir fórmulas.' },
+            { token: '(precio, porcentaje)', literal: 'Parámetros de entrada', why: 'Son los datos que la función necesita recibir dentro de paréntesis para trabajar.' },
+            { token: 'return', literal: 'Devolver resultado', why: 'Entrega el resultado hacia afuera de la función para guardarlo en una variable.' },
+            { token: 'calcular_descuento(100, 15)', literal: 'Llamar a la función', why: 'Ejecuta el bloque definido enviando valores reales a sus parámetros.' }
+          ],
+          challenge: 'Crea una función llamada saludar(nombre) que devuelva el texto "Bienvenido, " + nombre usando return.',
+          hint: 'Define def saludar(nombre): y dentro escribe return f"Bienvenido, {nombre}".'
+        },
+        {
+          day: 6,
+          shortTopic: 'Manejo de errores try / except',
+          title: 'Día 6: Proteger tu programa de fallos con try y except',
+          level: 'Intermedio',
+          duration: '20 min',
+          filename: 'dia_06_errores.py',
+          code: [
+            'entrada_usuario = "25a"',
+            '',
+            'try:',
+            '    edad = int(entrada_usuario)',
+            '    print("Edad válida registrada:", edad)',
+            'except ValueError:',
+            '    print("Error: debes escribir solo números enteros.")',
+            '',
+            'print("El programa continúa sin cerrarse.")'
+          ].join('\n'),
+          glossary: [
+            { token: 'try:', literal: 'Intentar ejecutar', why: 'Prueba un bloque de código que podría fallar si los datos externos vienen mal.' },
+            { token: 'except ValueError:', literal: 'Excepto si ocurre error de valor', why: 'Captura el fallo de forma controlada y muestra un mensaje amigable en lugar de colapsar.' },
+            { token: 'int(...)', literal: 'Convertir a entero', why: 'Transforma un texto numérico en número entero; si contiene letras lanza ValueError.' }
+          ],
+          challenge: 'Prueba cambiar entrada_usuario = "25a" por "28" y observa qué bloque se ejecuta.',
+          hint: 'Con "28", int() funciona y salta directamente al print final sin entrar al except.'
+        },
+        {
+          day: 7,
+          shortTopic: 'Archivos .txt y .csv',
+          title: 'Día 7: Guardar y leer información en archivos .txt y .csv',
+          level: 'Intermedio',
+          duration: '25 min',
+          filename: 'dia_07_archivos.py',
+          code: [
+            'registros = ["Ana,Ventas", "Carlos,Soporte"]',
+            '',
+            'with open("equipo.csv", "w", encoding="utf-8") as archivo:',
+            '    archivo.write("nombre,area\\n")',
+            '    for fila in registros:',
+            '        archivo.write(fila + "\\n")',
+            '',
+            'with open("equipo.csv", "r", encoding="utf-8") as lectura:',
+            '    contenido = lectura.read()',
+            '    print(contenido)'
+          ].join('\n'),
+          glossary: [
+            { token: 'with ... as archivo:', literal: 'Abrir con cierre automático', why: 'Garantiza que el archivo se cierre al terminar el bloque aunque ocurra un error.' },
+            { token: 'open("equipo.csv", "w")', literal: 'Abrir en modo escritura (write)', why: 'Crea o sobrescribe el archivo; si usas "r" (read) solo lo lee.' },
+            { token: 'encoding="utf-8"', literal: 'Codificación universal', why: 'Evita que letras con tilde o la ñ aparezcan con símbolos extraños.' },
+            { token: '\\n', literal: 'Salto de línea', why: 'Indica que la siguiente escritura empiece en un renglón nuevo.' }
+          ],
+          challenge: 'Agrega una tercera persona a la lista registros para que el CSV guarde tres filas de datos.',
+          hint: 'Añade "Elena,Diseño" dentro de los corchetes de registros.'
+        },
+        {
+          day: 8,
+          shortTopic: 'Librerías e import',
+          title: 'Día 8: Aprovechar herramientas listas con import',
+          level: 'Intermedio',
+          duration: '20 min',
+          filename: 'dia_08_librerias.py',
+          code: [
+            'import math',
+            'import random',
+            'from datetime import date',
+            '',
+            'hoy = date.today()',
+            'numero_suerte = random.randint(1, 50)',
+            'raiz = math.sqrt(144)',
+            '',
+            'print("Fecha actual:", hoy)',
+            'print("Número aleatorio:", numero_suerte)',
+            'print("Raíz cuadrada de 144:", raiz)'
+          ].join('\n'),
+          glossary: [
+            { token: 'import math', literal: 'Importar módulo completo', why: 'Carga herramientas matemáticas ya programadas en Python sin escribirlas desde cero.' },
+            { token: 'from datetime import date', literal: 'Desde módulo importar pieza exacta', why: 'Trae únicamente la herramienta date del paquete datetime para código más limpio.' },
+            { token: 'random.randint(1, 50)', literal: 'Entero aleatorio entre 1 y 50', why: 'El punto . entra al módulo random para usar su función randint.' }
+          ],
+          challenge: 'Usa math.sqrt(81) en una nueva variable para calcular la raíz cuadrada de 81.',
+          hint: 'Escribe resultado = math.sqrt(81) y muéstralo con print(resultado).'
+        },
+        {
+          day: 9,
+          shortTopic: 'Conexión a APIs y JSON',
+          title: 'Día 9: Conectar con APIs externas y leer datos JSON',
+          level: 'Avanzado',
+          duration: '30 min',
+          filename: 'dia_09_apis_json.py',
+          code: [
+            'import json',
+            '',
+            'respuesta_api = \'{"moneda": "USD", "valor": 1.0, "activa": true}\'',
+            'datos = json.loads(respuesta_api)',
+            '',
+            'if datos["activa"]:',
+            '    moneda = datos["moneda"]',
+            '    valor = datos["valor"]',
+            '    print(f"Divisa {moneda} lista con tasa {valor}")',
+            'else:',
+            '    print("Divisa temporalmente inactiva")'
+          ].join('\n'),
+          glossary: [
+            { token: 'import json', literal: 'Importar lector JSON', why: 'Permite convertir textos que envían las APIs web en diccionarios reales de Python.' },
+            { token: 'json.loads(...)', literal: 'Cargar texto JSON (load string)', why: 'Transforma la cadena JSON en un diccionario manipulable con corchetes [].' },
+            { token: '\'{"moneda": "USD"}\'', literal: 'Comillas simples externas', why: 'Usar comillas simples afuera evita conflictos con las comillas dobles obligatorias del formato JSON.' }
+          ],
+          challenge: 'Cambia "activa": true por "activa": false en respuesta_api para comprobar el camino del else.',
+          hint: 'Recuerda mantener true o false en minúsculas dentro del texto JSON.'
+        },
+        {
+          day: 10,
+          shortTopic: 'Proyecto Integrador Final',
+          title: 'Día 10: Proyecto Integrador — Analizador de Ventas',
+          level: 'Proyecto Final',
+          duration: '35 min',
+          filename: 'dia_10_proyecto_final.py',
+          code: [
+            'import json',
+            '',
+            'def resumir_ventas(lista_ventas):',
+            '    total = 0',
+            '    for venta in lista_ventas:',
+            '        total = total + venta["monto"]',
+            '    return total',
+            '',
+            'datos_brutos = \'[{"item": "Curso", "monto": 45}, {"item": "Taller", "monto": 80}]\'',
+            'try:',
+            '    ventas = json.loads(datos_brutos)',
+            '    ingreso_total = resumir_ventas(ventas)',
+            '    print(f"Total recaudado: ${ingreso_total}")',
+            'except ValueError:',
+            '    print("Error al leer el reporte JSON.")'
+          ].join('\n'),
+          glossary: [
+            { token: 'def resumir_ventas(...):', literal: 'Función modular', why: 'Separa la lógica de cálculo del resto del programa para mantener el código ordenado.' },
+            { token: 'for venta in lista_ventas:', literal: 'Iteración sobre registros', why: 'Recorre cada diccionario dentro de la lista para sumar su campo "monto".' },
+            { token: 'try / except', literal: 'Seguridad ante datos corruptos', why: 'Protege el cálculo en caso de que el JSON recibido tenga un error de formato.' },
+            { token: 'return total', literal: 'Entrega del total calculado', why: 'Permite imprimir o guardar el resultado fuera de la función.' }
+          ],
+          challenge: 'Agrega un tercer objeto {"item": "Mentoria", "monto": 120} al JSON y verifica que el total pase a $245.',
+          hint: 'Inserta , {"item": "Mentoria", "monto": 120} justo antes del cierre ] dentro de datos_brutos.'
+        }
+      ];
+
+      /* =========================================================
+         BANCO DE PREGUNTAS DEL EXAMEN (4 POR DÍA = 40 PREGUNTAS)
+         ========================================================= */
+      var QUIZ_BANK = {
+        1: [
+          {
+            question: '¿Qué diferencia hay entre usar = y == en Python?',
+            code: 'edad = 20\nes_veinte = edad == 20',
+            options: [
+              '= guarda un valor en una variable; == compara si dos valores son iguales',
+              '= compara dos números; == sirve solo para textos',
+              'Son exactamente iguales y se pueden intercambiar',
+              '== crea una variable nueva más rápida'
+            ],
+            correct: 0,
+            explanation: 'Un solo signo = asigna o guarda un dato. El doble signo == hace una pregunta de comparación que devuelve True o False.'
+          },
+          {
+            question: '¿Por qué esta línea produce un error de sintaxis?',
+            code: 'ciudad = Madrid',
+            options: [
+              'Porque Madrid debe ir entre comillas para indicar que es texto',
+              'Porque falta punto y coma al final de la línea',
+              'Porque las variables no pueden llamarse ciudad',
+              'Porque debe usar == en lugar de ='
+            ],
+            correct: 0,
+            explanation: 'Sin comillas, Python busca una variable llamada Madrid. Al ser un texto literal, debe escribirse "Madrid".'
+          },
+          {
+            question: '¿Qué imprime exactamente este código?',
+            code: 'puntos = 15\nprint(f"Puntaje: {puntos}")',
+            options: [
+              'Puntaje: 15',
+              'Puntaje: {puntos}',
+              'f"Puntaje: 15"',
+              'Error por usar llaves'
+            ],
+            correct: 0,
+            explanation: 'La letra f delante de las comillas convierte la cadena en un f-string, reemplazando {puntos} por el valor 15.'
+          },
+          {
+            question: '¿Qué significa la palabra clave print en español?',
+            code: 'print("Hola mundo")',
+            options: [
+              'Mostrar o imprimir un resultado en la pantalla',
+              'Guardar datos en un archivo permanente',
+              'Repetir una instrucción varias veces',
+              'Comparar dos variables'
+            ],
+            correct: 0,
+            explanation: 'print significa imprimir y muestra en la consola los valores que colocas dentro de sus paréntesis.'
+          }
+        ],
+        2: [
+          {
+            question: '¿Por qué da error esta línea de decisión?',
+            code: 'if edad >= 18\n    print("Mayor de edad")',
+            options: [
+              'Faltan los dos puntos : al final de la línea del if',
+              'Faltan paréntesis alrededor de edad',
+              'print debe ir sin sangría',
+              'if debe escribirse en mayúsculas'
+            ],
+            correct: 0,
+            explanation: 'Toda sentencia if, elif o else en Python necesita terminar con dos puntos : para abrir su bloque de código.'
+          },
+          {
+            question: '¿Qué significa la palabra clave elif en español?',
+            code: 'if x > 10:\n    print("Alto")\nelif x > 5:\n    print("Medio")',
+            options: [
+              'Si no se cumplió lo anterior, evalúa esta otra condición',
+              'Termina el programa inmediatamente',
+              'Repite la condición 5 veces',
+              'Ignora cualquier error de escritura'
+            ],
+            correct: 0,
+            explanation: 'elif viene de "else if" (si no, si) y permite encadenar condiciones alternativas.'
+          },
+          {
+            question: '¿Qué imprime este código si puntos vale 65?',
+            code: 'puntos = 65\nif puntos >= 80:\n    print("Oro")\nelif puntos >= 60:\n    print("Plata")\nelse:\n    print("Bronce")',
+            options: [
+              'Plata',
+              'Oro',
+              'Bronce',
+              'Plata y Bronce'
+            ],
+            correct: 0,
+            explanation: '65 no es >= 80, pero sí es >= 60, por lo que entra en el elif e ignora el else.'
+          },
+          {
+            question: '¿Para qué sirve dejar 4 espacios (sangría) debajo de un if?',
+            code: 'if activo:\n    print("En línea")',
+            options: [
+              'Para indicar qué instrucciones pertenecen dentro de ese if',
+              'Solo por estética visual, Python no la toma en cuenta',
+              'Para que el texto salga centrado en pantalla',
+              'Para comentar la línea automáticamente'
+            ],
+            correct: 0,
+            explanation: 'En Python la sangría es obligatoria: define los límites de cada bloque lógico.'
+          }
+        ],
+        3: [
+          {
+            question: '¿Qué símbolo se usa para crear una lista ordenada en Python?',
+            code: 'colores = ["rojo", "azul", "verde"]',
+            options: [
+              'Corchetes []',
+              'Llaves {}',
+              'Paréntesis angulares <>',
+              'Comillas simples'
+            ],
+            correct: 0,
+            explanation: 'Las listas se definen con corchetes [] y sus elementos se separan por comas.'
+          },
+          {
+            question: '¿Qué imprime este código?',
+            code: 'frutas = ["uva", "pera", "kiwi"]\nprint(frutas[1])',
+            options: [
+              'pera',
+              'uva',
+              'kiwi',
+              '1'
+            ],
+            correct: 0,
+            explanation: 'En Python las listas empiezan en la posición 0 ("uva"), así que [1] devuelve el segundo elemento ("pera").'
+          },
+          {
+            question: '¿Cómo se accede al nombre dentro de este diccionario?',
+            code: 'usuario = {"nombre": "Sofía", "nivel": 3}',
+            options: [
+              'usuario["nombre"]',
+              'usuario(0)',
+              'usuario.nombre[0]',
+              'usuario{"nombre"}'
+            ],
+            correct: 0,
+            explanation: 'Para leer una clave de un diccionario se escribe el nombre del diccionario seguido de corchetes con la clave entre comillas.'
+          },
+          {
+            question: '¿Qué hace el método .append("CSS") en una lista?',
+            code: 'temas = ["HTML"]\ntemas.append("CSS")',
+            options: [
+              'Agrega "CSS" al final de la lista temas',
+              'Borra el primer elemento de la lista',
+              'Ordena la lista alfabéticamente',
+              'Convierte la lista en un diccionario'
+            ],
+            correct: 0,
+            explanation: 'append significa añadir al final; la lista pasa a ser ["HTML", "CSS"].'
+          }
+        ],
+        4: [
+          {
+            question: '¿Cuántas veces se imprime "Hola" en este bucle?',
+            code: 'for n in [1, 2, 3]:\n    print("Hola")',
+            options: [
+              '3 veces',
+              '1 vez',
+              '4 veces',
+              'Infinitas veces'
+            ],
+            correct: 0,
+            explanation: 'La lista tiene 3 elementos, así que el bucle for da 3 vueltas exactas.'
+          },
+          {
+            question: '¿Qué significa la palabra clave while en español?',
+            code: 'while energia > 0:\n    energia = energia - 1',
+            options: [
+              'Mientras (se cumpla la condición)',
+              'Cuando termine todo',
+              'Para siempre sin detenerse',
+              'Definir una variable'
+            ],
+            correct: 0,
+            explanation: 'while significa "mientras": repite el bloque mientras la condición siga siendo verdadera.'
+          },
+          {
+            question: '¿Por qué es peligroso olvidar restar o cambiar el contador en un while?',
+            code: 'x = 5\nwhile x > 0:\n    print(x)',
+            options: [
+              'Crea un bucle infinito porque x siempre será mayor que 0',
+              'Python borra la variable x automáticamente',
+              'Da error de comillas sin cerrar',
+              'Solo se ejecuta una vez y se salta el resto'
+            ],
+            correct: 0,
+            explanation: 'Si x nunca disminuye, la condición x > 0 jamás se vuelve falsa y el programa no termina.'
+          },
+          {
+            question: '¿Qué imprime este código?',
+            code: 'suma = 0\nfor num in [5, 10]:\n    suma = suma + num\nprint(suma)',
+            options: [
+              '15',
+              '5',
+              '10',
+              '510'
+            ],
+            correct: 0,
+            explanation: 'En la primera vuelta suma vale 5 y en la segunda suma 10, terminando en 15.'
+          }
+        ],
+        5: [
+          {
+            question: '¿Qué significa la palabra clave def en Python?',
+            code: 'def doblar(numero):\n    return numero * 2',
+            options: [
+              'Definir una nueva función reutilizable',
+              'Eliminar una variable por defecto',
+              'Detener la ejecución del programa',
+              'Declarar un diccionario vacío'
+            ],
+            correct: 0,
+            explanation: 'def es la abreviatura de "define" (definir) y sirve para crear funciones propias.'
+          },
+          {
+            question: '¿Para qué sirve return dentro de una función?',
+            code: 'def sumar(a, b):\n    return a + b',
+            options: [
+              'Devuelve el resultado calculado hacia quien llamó a la función',
+              'Imprime automáticamente el valor en rojo',
+              'Reinicia la función desde la primera línea',
+              'Importa una librería externa'
+            ],
+            correct: 0,
+            explanation: 'return entrega el resultado de la función para poder guardarlo en una variable o usarlo en otro cálculo.'
+          },
+          {
+            question: '¿Qué imprime este código?',
+            code: 'def cuadrado(n):\n    return n * n\n\nprint(cuadrado(4))',
+            options: [
+              '16',
+              '8',
+              '4',
+              'n * n'
+            ],
+            correct: 0,
+            explanation: 'cuadrado(4) recibe n = 4 y devuelve 4 * 4, es decir 16.'
+          },
+          {
+            question: '¿Por qué da error esta definición de función?',
+            code: 'def saludar(nombre)\n    return "Hola " + nombre',
+            options: [
+              'Faltan los dos puntos : después del paréntesis de cierre',
+              'return no puede devolver texto',
+              'nombre debe ir entre comillas en el def',
+              'Falta usar la palabra print'
+            ],
+            correct: 0,
+            explanation: 'Al igual que if y for, toda línea def debe cerrar con dos puntos :.'
+          }
+        ],
+        6: [
+          {
+            question: '¿Cuál es el propósito de un bloque try / except?',
+            code: 'try:\n    n = int("abc")\nexcept ValueError:\n    print("Dato inválido")',
+            options: [
+              'Evitar que el programa se cierre bruscamente si ocurre un error esperado',
+              'Hacer que el código se ejecute el doble de rápido',
+              'Repetir una instrucción hasta que funcione',
+              'Convertir cualquier texto en un número válido'
+            ],
+            correct: 0,
+            explanation: 'try intenta ejecutar código arriesgado y except captura el fallo para responder de forma controlada.'
+          },
+          {
+            question: '¿Qué imprime este código?',
+            code: 'try:\n    valor = int("42")\n    print("OK:", valor)\nexcept ValueError:\n    print("Fallo")',
+            options: [
+              'OK: 42',
+              'Fallo',
+              'OK: 42 y Fallo',
+              'No imprime nada'
+            ],
+            correct: 0,
+            explanation: 'Como "42" sí es un número válido, int("42") funciona sin error y el bloque except se omite.'
+          },
+          {
+            question: '¿Qué significan literalmente las palabras try y except?',
+            code: 'try:\n    ...\nexcept:\n    ...',
+            options: [
+              'Intentar / Excepto (si falla)',
+              'Escribir / Leer',
+              'Verdadero / Falso',
+              'Abrir / Cerrar'
+            ],
+            correct: 0,
+            explanation: 'try significa intentar y except indica qué hacer en caso de excepción o error.'
+          },
+          {
+            question: '¿Qué error ocurre si intentas hacer int("hola") fuera de un try?',
+            code: 'edad = int("hola")',
+            options: [
+              'ValueError y el programa se detiene',
+              'El programa asigna 0 automáticamente',
+              'Convierte cada letra a su posición',
+              'No ocurre nada'
+            ],
+            correct: 0,
+            explanation: 'Python no puede transformar las letras "hola" en un entero y detiene la ejecución con ValueError.'
+          }
+        ],
+        7: [
+          {
+            question: '¿Por qué es recomendable abrir archivos usando with open(...) as f:?',
+            code: 'with open("notas.txt", "r", encoding="utf-8") as f:\n    texto = f.read()',
+            options: [
+              'Porque cierra el archivo automáticamente al terminar el bloque',
+              'Porque traduce el archivo del inglés al español',
+              'Porque borra el archivo después de leerlo',
+              'Porque comprime el archivo a formato ZIP'
+            ],
+            correct: 0,
+            explanation: 'with garantiza que el archivo quede cerrado y sin daños en memoria aunque suceda un error dentro.'
+          },
+          {
+            question: '¿Qué diferencia hay entre el modo "w" y el modo "r" en open()?',
+            code: 'open("datos.csv", "w")',
+            options: [
+              '"w" es para escribir (write) y "r" es para leer (read)',
+              '"w" es para archivos web y "r" para archivos rápidos',
+              'Ambos hacen exactamente lo mismo',
+              '"w" solo sirve para imágenes'
+            ],
+            correct: 0,
+            explanation: 'w viene de write (escritura, crea o reemplaza el archivo) y r viene de read (lectura).'
+          },
+          {
+            question: '¿Para qué sirve encoding="utf-8" al abrir un archivo de texto?',
+            code: 'open("lista.txt", "w", encoding="utf-8")',
+            options: [
+              'Para guardar y leer tildes, eñes y símbolos especiales correctamente',
+              'Para cifrar el archivo con contraseña',
+              'Para acelerar la velocidad del disco duro',
+              'Para limitar el archivo a 8 líneas'
+            ],
+            correct: 0,
+            explanation: 'UTF-8 es el estándar internacional que soporta caracteres en español como á, é, ñ y signos.'
+          },
+          {
+            question: '¿Qué representa \\n dentro de una cadena al escribir en un archivo?',
+            code: 'f.write("Línea 1\\nLínea 2")',
+            options: [
+              'Un salto de línea (bajar al siguiente renglón)',
+              'Un espacio en blanco horizontal',
+              'El número de línea actual',
+              'Una tabulación de 4 espacios'
+            ],
+            correct: 0,
+            explanation: '\\n significa newline (nueva línea) y separa el contenido en renglones.'
+          }
+        ],
+        8: [
+          {
+            question: '¿Qué hace la instrucción import math al inicio de un archivo?',
+            code: 'import math\nprint(math.sqrt(25))',
+            options: [
+              'Carga la librería matemática estándar de Python para usar sus funciones',
+              'Instala un programa nuevo desde internet',
+              'Convierte todo el archivo en una calculadora gráfica',
+              'Elimina las variables numéricas previas'
+            ],
+            correct: 0,
+            explanation: 'import incorpora módulos con funciones ya listas para reutilizar.'
+          },
+          {
+            question: '¿Para qué sirve la sintaxis from datetime import date?',
+            code: 'from datetime import date\nhoy = date.today()',
+            options: [
+              'Importa únicamente la herramienta date en lugar de todo el módulo datetime',
+              'Cambia la fecha del sistema operativo',
+              'Borra la fecha de creación del archivo',
+              'Convierte texto en fecha automáticamente'
+            ],
+            correct: 0,
+            explanation: 'from X import Y permite traer solo el componente específico que necesitas.'
+          },
+          {
+            question: '¿Qué devuelve random.randint(1, 10)?',
+            code: 'import random\nn = random.randint(1, 10)',
+            options: [
+              'Un número entero aleatorio entre 1 y 10',
+              'Una lista con todos los números del 1 al 10',
+              'Siempre el número promedio (5)',
+              'Un texto con 10 letras aleatorias'
+            ],
+            correct: 0,
+            explanation: 'randint viene de random integer y genera un número entero al azar dentro del rango indicado.'
+          },
+          {
+            question: '¿Por qué da error escribir sqrt(16) sin haber hecho import math ni usar math.sqrt(16)?',
+            code: 'print(sqrt(16))',
+            options: [
+              'Porque Python no reconoce sqrt si no se importa desde el módulo math',
+              'Porque 16 no tiene raíz cuadrada entera',
+              'Porque print no acepta resultados numéricos',
+              'Porque falta un punto y coma'
+            ],
+            correct: 0,
+            explanation: 'Las funciones matemáticas avanzadas viven dentro del módulo math y requieren importarse primero.'
+          }
+        ],
+        9: [
+          {
+            question: '¿Qué hace json.loads(texto) en Python?',
+            code: 'import json\ndato = json.loads(\'{"ok": true}\')',
+            options: [
+              'Convierte un texto en formato JSON a un diccionario o lista de Python',
+              'Envía un archivo por correo electrónico',
+              'Descarga una página web completa',
+              'Comprime un diccionario a binario'
+            ],
+            correct: 0,
+            explanation: 'loads (load string) interpreta texto JSON y lo transforma en estructuras nativas de Python.'
+          },
+          {
+            question: '¿Por qué se envuelve el texto JSON en comillas simples externas?',
+            code: 'raw = \'{"moneda": "EUR"}\'',
+            options: [
+              'Porque el formato JSON exige comillas dobles adentro y así no chocan con las externas',
+              'Porque Python prohíbe usar comillas dobles en variables',
+              'Para que el diccionario sea de solo lectura',
+              'Para convertir las letras a minúsculas'
+            ],
+            correct: 0,
+            explanation: 'Si usaras comillas dobles afuera y adentro sin escaparlas, Python cerraría la cadena antes de tiempo.'
+          },
+          {
+            question: 'Después de ejecutar d = json.loads(\'{"pais": "Chile"}\'), ¿qué imprime print(d["pais"])?',
+            code: 'd = json.loads(\'{"pais": "Chile"}\')\nprint(d["pais"])',
+            options: [
+              'Chile',
+              '{"pais": "Chile"}',
+              'pais',
+              'Error de clave'
+            ],
+            correct: 0,
+            explanation: 'd ya es un diccionario real de Python, por lo que d["pais"] devuelve "Chile".'
+          },
+          {
+            question: 'En JSON estándar, ¿cómo se escriben los valores booleanos?',
+            code: '{"activo": true}',
+            options: [
+              'En minúsculas (true / false) y json.loads los convierte a True / False',
+              'Con la primera letra en mayúscula obligatoria dentro del JSON',
+              'Siempre entre paréntesis',
+              'Solo como números 1 y 0'
+            ],
+            correct: 0,
+            explanation: 'JSON usa true y false en minúsculas; al pasar por json.loads(), Python los traduce a True y False.'
+          }
+        ],
+        10: [
+          {
+            question: 'En el proyecto final, ¿qué hace el bucle for dentro de resumir_ventas?',
+            code: 'for venta in lista_ventas:\n    total = total + venta["monto"]',
+            options: [
+              'Recorre cada diccionario de venta y acumula su valor "monto" en total',
+              'Borra las ventas menores a cero',
+              'Imprime únicamente la última venta',
+              'Convierte la lista en un archivo CSV'
+            ],
+            correct: 0,
+            explanation: 'Cada elemento venta es un diccionario; venta["monto"] extrae el importe y lo suma al acumulador total.'
+          },
+          {
+            question: '¿Por qué se combina json.loads() con try / except en un proyecto real?',
+            code: 'try:\n    ventas = json.loads(datos)\nexcept ValueError:\n    print("Error de formato")',
+            options: [
+              'Para que el sistema no colapse si la fuente externa envía un JSON mal formado',
+              'Porque json.loads solo funciona dentro de un try',
+              'Para duplicar la velocidad de lectura',
+              'Para guardar el JSON automáticamente en disco'
+            ],
+            correct: 0,
+            explanation: 'Validar entradas externas con try / except hace que la aplicación sea robusta y profesional.'
+          },
+          {
+            question: '¿Qué imprime el código del Día 10 si las ventas tienen montos 45 y 80?',
+            code: 'datos = \'[{"item":"A","monto":45},{"item":"B","monto":80}]\'',
+            options: [
+              'Total recaudado: $125',
+              'Total recaudado: $45',
+              'Total recaudado: $80',
+              'Error de sintaxis'
+            ],
+            correct: 0,
+            explanation: '45 + 80 = 125, valor devuelto por return total y formateado con f-string.'
+          },
+          {
+            question: '¿Qué ventaja aporta separar la suma en la función def resumir_ventas(...)?',
+            code: 'def resumir_ventas(lista_ventas):\n    ...',
+            options: [
+              'Permite reutilizar el cálculo con distintas listas y mantener el código legible',
+              'Obliga a Python a usar menos memoria RAM siempre',
+              'Evita tener que usar bucles for',
+              'Oculta el código al usuario final'
+            ],
+            correct: 0,
+            explanation: 'Las funciones encapsulan una responsabilidad clara para probarla y reutilizarla fácilmente.'
+          }
+        ]
+      };
+
+      /* =========================================================
+         ESTADO DE LA APLICACIÓN
+         ========================================================= */
+      var STORAGE_KEY = 'nivexo_python_10d_progress_v1';
+      var currentDay = 1;
+      var completedDays = loadProgress();
+      var soundEnabled = true;
+      var lastSpokenText = '';
+      var mouthInterval = null;
+      var isSpeaking = false;
+
+      // Estado del Quiz
+      var quizQuestions = [];
+      var quizIndex = 0;
+      var quizScore = 0;
+      var quizAnswered = false;
+
+      // Referencias DOM
+      var daysStrip = document.getElementById('daysStrip');
+      var dayMeta = document.getElementById('dayMeta');
+      var dayHeading = document.getElementById('dayHeading');
+      var dayFilename = document.getElementById('dayFilename');
+      var dayCodeBlock = document.getElementById('dayCodeBlock');
+      var dayGlossaryList = document.getElementById('dayGlossaryList');
+      var dayChallengeText = document.getElementById('dayChallengeText');
+      var dayChallengeHint = document.getElementById('dayChallengeHint');
+      var toggleHintBtn = document.getElementById('toggleHintBtn');
+      var markCompleteBtn = document.getElementById('markCompleteBtn');
+      var copyDayCodeBtn = document.getElementById('copyDayCodeBtn');
+      var sendToInspectorBtn = document.getElementById('sendToInspectorBtn');
+      var dayToQuizBtn = document.getElementById('dayToQuizBtn');
+      var heroQuizBtn = document.getElementById('heroQuizBtn');
+
+      var headerProgressText = document.getElementById('headerProgressText');
+      var headerProgressBar = document.getElementById('headerProgressBar');
+      var headerProgressFill = document.getElementById('headerProgressFill');
+      var soundToggleBtn = document.getElementById('soundToggleBtn');
+      var soundIconOn = document.getElementById('soundIconOn');
+      var soundIconOff = document.getElementById('soundIconOff');
+      var soundBtnLabel = document.getElementById('soundBtnLabel');
+
+      var codeEditorInput = document.getElementById('codeEditorInput');
+      var editorGutter = document.getElementById('editorGutter');
+      var editorLineCount = document.getElementById('editorLineCount');
+      var analyzeCodeBtn = document.getElementById('analyzeCodeBtn');
+      var loadDayExampleBtn = document.getElementById('loadDayExampleBtn');
+      var loadBugExampleBtn = document.getElementById('loadBugExampleBtn');
+      var clearEditorBtn = document.getElementById('clearEditorBtn');
+      var analysisOutput = document.getElementById('analysisOutput');
+
+      var avatarStatusRow = document.getElementById('avatarStatusRow');
+      var avatarStatusText = document.getElementById('avatarStatusText');
+      var avatarSpeechText = document.getElementById('avatarSpeechText');
+      var mouthRest = document.getElementById('mouthRest');
+      var mouthOpen = document.getElementById('mouthOpen');
+      var mouthTongue = document.getElementById('mouthTongue');
+      var avatarRing = document.getElementById('avatarRing');
+      var replaySpeechBtn = document.getElementById('replaySpeechBtn');
+      var stopSpeechBtn = document.getElementById('stopSpeechBtn');
+
+      var startQuizBtn = document.getElementById('startQuizBtn');
+      var quizDayTitle = document.getElementById('quizDayTitle');
+      var quizProgressMeta = document.getElementById('quizProgressMeta');
+      var quizScoreMeta = document.getElementById('quizScoreMeta');
+      var quizQuestionArea = document.getElementById('quizQuestionArea');
+      var quizQuestionText = document.getElementById('quizQuestionText');
+      var quizCodeSnippet = document.getElementById('quizCodeSnippet');
+      var quizOptions = document.getElementById('quizOptions');
+      var quizFeedback = document.getElementById('quizFeedback');
+      var quizFeedbackHead = document.getElementById('quizFeedbackHead');
+      var quizFeedbackBody = document.getElementById('quizFeedbackBody');
+      var quizNextBtn = document.getElementById('quizNextBtn');
+      var quizSummaryPanel = document.getElementById('quizSummaryPanel');
+      var quizFinalScore = document.getElementById('quizFinalScore');
+      var quizFinalMessage = document.getElementById('quizFinalMessage');
+      var quizRetryBtn = document.getElementById('quizRetryBtn');
+      var quizNextDayBtn = document.getElementById('quizNextDayBtn');
+
+      /* =========================================================
+         UTILIDADES SEGURAS Y PERSISTENCIA LOCAL
+         ========================================================= */
+      function loadProgress() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(completedDays));
+        } catch (e) {
+          // Ignorar si almacenamiento está restringido
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      /* =========================================================
+         RESALTADO DE SINTAXIS PYTHON EN JS PURO
+         ========================================================= */
+      function highlightPythonLine(line) {
+        if (!line.trim()) return '&nbsp;';
+
+        // Separar comentario si existe fuera de comillas
+        var commentIdx = findCommentIndex(line);
+        var codePart = commentIdx >= 0 ? line.slice(0, commentIdx) : line;
+        var commentPart = commentIdx >= 0 ? line.slice(commentIdx) : '';
+
+        var tokenRegex = /(f?"(?:\\.|[^"\\])*"|f?'(?:\\.|[^'\\])*'|\b(?:def|return|if|elif|else|for|in|while|try|except|finally|with|as|import|from|and|or|not|True|False|None|pass|break|continue)\b|\b(?:print|input|int|float|str|len|range|open|json|math|random|date)\b|\b\d+(?:\.\d+)?\b|==|!=|>=|<=|=|\+|-|\*|\/)/g;
+
+        var result = '';
+        var lastIndex = 0;
+        var match;
+
+        while ((match = tokenRegex.exec(codePart)) !== null) {
+          if (match.index > lastIndex) {
+            result += escapeHtml(codePart.slice(lastIndex, match.index));
+          }
+          var tok = match[0];
+          var cls = '';
+          if (tok[0] === '"' || tok[0] === "'" || tok.slice(0, 2) === 'f"' || tok.slice(0, 2) === "f'") {
+            cls = 'tok-str';
+          } else if (/^(def|return|if|elif|else|for|in|while|try|except|finally|with|as|import|from|and|or|not|True|False|None|pass|break|continue)$/.test(tok)) {
+            cls = 'tok-kw';
+          } else if (/^(print|input|int|float|str|len|range|open|json|math|random|date)$/.test(tok)) {
+            cls = 'tok-fn';
+          } else if (/^\d/.test(tok)) {
+            cls = 'tok-num';
+          } else {
+            cls = 'tok-op';
+          }
+          result += '<span class="' + cls + '">' + escapeHtml(tok) + '</span>';
+          lastIndex = tokenRegex.lastIndex;
+        }
+
+        if (lastIndex < codePart.length) {
+          result += escapeHtml(codePart.slice(lastIndex));
+        }
+        if (commentPart) {
+          result += '<span class="tok-com">' + escapeHtml(commentPart) + '</span>';
+        }
+        return result;
+      }
+
+      function findCommentIndex(line) {
+        var inSingle = false;
+        var inDouble = false;
+        for (var i = 0; i < line.length; i++) {
+          var ch = line[i];
+          var prev = i > 0 ? line[i - 1] : '';
+          if (ch === "'" && !inDouble && prev !== '\\') inSingle = !inSingle;
+          else if (ch === '"' && !inSingle && prev !== '\\') inDouble = !inDouble;
+          else if (ch === '#' && !inSingle && !inDouble) return i;
+        }
+        return -1;
+      }
+
+      /* =========================================================
+         RENDERIZADO MÓDULO 1 (RUTA DE 10 DÍAS)
+         ========================================================= */
+      function updateHeaderProgress() {
+        var count = completedDays.length;
+        var pct = Math.round((count / COURSE_DAYS.length) * 100);
+        headerProgressText.textContent = count + ' / 10 días';
+        headerProgressBar.setAttribute('aria-valuenow', String(count));
+        headerProgressFill.style.width = pct + '%';
+      }
+
+      function renderDaysStrip() {
+        daysStrip.innerHTML = '';
+        COURSE_DAYS.forEach(function (item) {
+          var isDone = completedDays.indexOf(item.day) !== -1;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'day-tab' + (item.day === currentDay ? ' is-active' : '') + (isDone ? ' is-completed' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', item.day === currentDay ? 'true' : 'false');
+          btn.innerHTML =
+            '<span class="day-tab-top">' +
+              '<span class="day-num">Día ' + item.day + '</span>' +
+              '<span class="day-check">✓ Listo</span>' +
+            '</span>' +
+            '<span class="day-topic">' + escapeHtml(item.shortTopic) + '</span>';
+
+          btn.addEventListener('click', function () {
+            selectDay(item.day);
+          });
+          daysStrip.appendChild(btn);
+        });
+      }
+
+      function renderCurrentDay() {
+        var data = COURSE_DAYS[currentDay - 1];
+        var isDone = completedDays.indexOf(data.day) !== -1;
+
+        dayMeta.innerHTML =
+          '<span>Día ' + data.day + ' de 10</span>' +
+          '<span aria-hidden="true">·</span>' +
+          '<span>' + escapeHtml(data.level) + '</span>' +
+          '<span aria-hidden="true">·</span>' +
+          '<span>' + escapeHtml(data.duration) + '</span>';
+
+        dayHeading.textContent = data.title;
+        dayFilename.textContent = data.filename;
+
+        markCompleteBtn.textContent = isDone ? '✓ Día completado' : 'Marcar día completado';
+        markCompleteBtn.className = isDone ? 'btn btn-emerald btn-sm' : 'btn btn-secondary btn-sm';
+
+        // Renderizar líneas con numeración y resaltado
+        var lines = data.code.split('\n');
+        var codeHtml = lines.map(function (line, idx) {
+          return '<div class="code-line"><span class="ln">' + (idx + 1) + '</span><span>' + highlightPythonLine(line) + '</span></div>';
+        }).join('');
+        dayCodeBlock.innerHTML = codeHtml;
+
+        // Renderizar glosario literal
+        dayGlossaryList.innerHTML = data.glossary.map(function (g) {
+          return (
+            '<div class="glossary-item">' +
+              '<div class="glossary-item-top">' +
+                '<code class="glossary-token">' + escapeHtml(g.token) + '</code>' +
+                '<span class="glossary-literal">' + escapeHtml(g.literal) + '</span>' +
+              '</div>' +
+              '<p class="glossary-why">' + escapeHtml(g.why) + '</p>' +
+            '</div>'
+          );
+        }).join('');
+
+        // Reto práctico
+        dayChallengeText.textContent = data.challenge;
+        dayChallengeHint.textContent = 'Pista: ' + data.hint;
+        dayChallengeHint.classList.remove('is-open');
+        toggleHintBtn.textContent = 'Ver pista';
+      }
+
+      function selectDay(dayNum) {
+        currentDay = dayNum;
+        renderDaysStrip();
+        renderCurrentDay();
+        initQuizForDay(currentDay, false);
+      }
+
+      markCompleteBtn.addEventListener('click', function () {
+        var idx = completedDays.indexOf(currentDay);
+        if (idx === -1) {
+          completedDays.push(currentDay);
+        } else {
+          completedDays.splice(idx, 1);
+        }
+        saveProgress();
+        updateHeaderProgress();
+        renderDaysStrip();
+        renderCurrentDay();
+      });
+
+      toggleHintBtn.addEventListener('click', function () {
+        var open = dayChallengeHint.classList.toggle('is-open');
+        toggleHintBtn.textContent = open ? 'Ocultar pista' : 'Ver pista';
+      });
+
+      copyDayCodeBtn.addEventListener('click', function () {
+        var code = COURSE_DAYS[currentDay - 1].code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(function () {
+            copyDayCodeBtn.textContent = 'Copiado ✓';
+            setTimeout(function () { copyDayCodeBtn.textContent = 'Copiar'; }, 1600);
+          });
+        } else {
+          copyDayCodeBtn.textContent = 'Usa el Inspector';
+        }
+      });
+
+      sendToInspectorBtn.addEventListener('click', function () {
+        var data = COURSE_DAYS[currentDay - 1];
+        codeEditorInput.value = data.code;
+        syncEditorGutter();
+        document.getElementById('inspector-tutor').scrollIntoView({ behavior: 'smooth' });
+        analyzeAndExplainCode();
+      });
+
+      /* =========================================================
+         MÓDULO 2: MOTOR DE VOZ Y ANIMACIÓN DEL AVATAR
+         ========================================================= */
+      function startMouthAnimation() {
+        stopMouthAnimation();
+        isSpeaking = true;
+        avatarStatusRow.classList.remove('is-error');
+        avatarStatusRow.classList.add('is-speaking');
+        avatarStatusText.textContent = 'Explicando en voz alta...';
+        avatarRing.setAttribute('stroke', '#10b981');
+        avatarRing.setAttribute('stroke-opacity', '0.75');
+
+        var frame = 0;
+        mouthInterval = setInterval(function () {
+          frame++;
+          if (frame % 2 === 0) {
+            mouthRest.style.display = 'none';
+            mouthOpen.style.display = 'block';
+            mouthTongue.style.display = 'block';
+            mouthOpen.setAttribute('ry', String(3 + (frame % 4)));
+          } else {
+            mouthRest.style.display = 'block';
+            mouthOpen.style.display = 'none';
+            mouthTongue.style.display = 'none';
+          }
+        }, 145);
+      }
+
+      function stopMouthAnimation(statusLabel, isError) {
+        isSpeaking = false;
+        if (mouthInterval) {
+          clearInterval(mouthInterval);
+          mouthInterval = null;
+        }
+        mouthRest.style.display = 'block';
+        mouthOpen.style.display = 'none';
+        mouthTongue.style.display = 'none';
+
+        avatarStatusRow.classList.remove('is-speaking');
+        if (isError) {
+          avatarStatusRow.classList.add('is-error');
+          avatarRing.setAttribute('stroke', '#f59e0b');
+          avatarRing.setAttribute('stroke-opacity', '0.65');
+        } else {
+          avatarStatusRow.classList.remove('is-error');
+          avatarRing.setAttribute('stroke', '#3b82f6');
+          avatarRing.setAttribute('stroke-opacity', '0.35');
+        }
+        if (statusLabel) {
+          avatarStatusText.textContent = statusLabel;
+        }
+      }
+
+      function stopSpeech() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        stopMouthAnimation('Listo para analizar tu código', false);
+      }
+
+      function pickSpanishVoice() {
+        if (!('speechSynthesis' in window)) return null;
+        var voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return null;
+        for (var i = 0; i < voices.length; i++) {
+          if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('es') === 0) {
+            return voices[i];
+          }
+        }
+        return null;
+      }
+
+      function speakText(text, isErrorState) {
+        lastSpokenText = text;
+        avatarSpeechText.textContent = text;
+
+        if (!soundEnabled || !('speechSynthesis' in window)) {
+          stopMouthAnimation(soundEnabled ? 'Voz no disponible en este navegador' : 'Voz silenciada (solo lectura)', isErrorState);
+          return;
+        }
+
+        try {
+          window.speechSynthesis.cancel();
+          var utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'es-ES';
+          utterance.rate = 1.02;
+          utterance.pitch = 1.0;
+
+          var spanishVoice = pickSpanishVoice();
+          if (spanishVoice) utterance.voice = spanishVoice;
+
+          utterance.onstart = function () {
+            startMouthAnimation();
+          };
+          utterance.onend = function () {
+            stopMouthAnimation(isErrorState ? 'Revisión con advertencias de sintaxis' : 'Explicación finalizada', isErrorState);
+          };
+          utterance.onerror = function () {
+            stopMouthAnimation('Explicación lista en pantalla', isErrorState);
+          };
+
+          startMouthAnimation();
+          window.speechSynthesis.speak(utterance);
+        } catch (e) {
+          stopMouthAnimation('Explicación lista en pantalla', isErrorState);
+        }
+      }
+
+      soundToggleBtn.addEventListener('click', function () {
+        soundEnabled = !soundEnabled;
+        soundToggleBtn.setAttribute('aria-pressed', soundEnabled ? 'true' : 'false');
+        soundIconOn.style.display = soundEnabled ? 'block' : 'none';
+        soundIconOff.style.display = soundEnabled ? 'none' : 'block';
+        soundBtnLabel.textContent = soundEnabled ? 'Voz activa' : 'Silenciada';
+        if (!soundEnabled) {
+          stopSpeech();
+        }
+      });
+
+      replaySpeechBtn.addEventListener('click', function () {
+        if (lastSpokenText) {
+          speakText(lastSpokenText, false);
+        } else {
+          analyzeAndExplainCode();
+        }
+      });
+
+      stopSpeechBtn.addEventListener('click', function () {
+        stopSpeech();
+      });
+
+      if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = pickSpanishVoice;
+      }
+
+      /* =========================================================
+         MÓDULO 2: EDITOR Y ANALIZADOR LÍNEA POR LÍNEA EN JS PURO
+         ========================================================= */
+      function syncEditorGutter() {
+        var lines = codeEditorInput.value.split('\n');
+        var nums = [];
+        for (var i = 1; i <= lines.length; i++) {
+          nums.push(i);
+        }
+        editorGutter.innerHTML = nums.join('<br>');
+        editorLineCount.textContent = lines.length + (lines.length === 1 ? ' línea' : ' líneas');
+      }
+
+      codeEditorInput.addEventListener('input', syncEditorGutter);
+      codeEditorInput.addEventListener('scroll', function () {
+        editorGutter.scrollTop = codeEditorInput.scrollTop;
+      });
+
+      function hasUnclosedQuotes(str) {
+        var inSingle = false;
+        var inDouble = false;
+        for (var i = 0; i < str.length; i++) {
+          var ch = str[i];
+          var prev = i > 0 ? str[i - 1] : '';
+          if (ch === '#' && !inSingle && !inDouble) break;
+          if (ch === "'" && !inDouble && prev !== '\\') inSingle = !inSingle;
+          else if (ch === '"' && !inSingle && prev !== '\\') inDouble = !inDouble;
+        }
+        if (inDouble) return 'Falta cerrar comillas dobles (") en esta línea.';
+        if (inSingle) return "Falta cerrar comillas simples (') en esta línea.";
+        return null;
+      }
+
+      function checkBracketsBalance(str) {
+        var code = findCommentIndex(str) >= 0 ? str.slice(0, findCommentIndex(str)) : str;
+        var inSingle = false;
+        var inDouble = false;
+        var stack = [];
+        var pairs = { '(': ')', '[': ']', '{': '}' };
+        var closers = { ')': '(', ']': '[', '}': '{' };
+
+        for (var i = 0; i < code.length; i++) {
+          var ch = code[i];
+          var prev = i > 0 ? code[i - 1] : '';
+          if (ch === "'" && !inDouble && prev !== '\\') { inSingle = !inSingle; continue; }
+          if (ch === '"' && !inSingle && prev !== '\\') { inDouble = !inDouble; continue; }
+          if (inSingle || inDouble) continue;
+
+          if (pairs[ch]) stack.push(ch);
+          else if (closers[ch]) {
+            if (!stack.length || stack[stack.length - 1] !== closers[ch]) {
+              return 'Hay un símbolo de cierre "' + ch + '" sin su apertura correspondiente.';
+            }
+            stack.pop();
+          }
+        }
+        if (stack.length > 0) {
+          var last = stack[stack.length - 1];
+          // Permitir diccionarios multilínea que abren { y cierran abajo
+          if (last === '{' && code.trim().slice(-1) === '{') return null;
+          if (last === '[' && code.trim().slice(-1) === '[') return null;
+          return 'Falta cerrar "' + pairs[last] + '" correspondiente a "' + last + '".';
+        }
+        return null;
+      }
+
+      function analyzeSingleLine(rawLine, lineNum, expectIndent) {
+        var trimmed = rawLine.trim();
+        var indent = rawLine.length - rawLine.replace(/^\s+/, '').length;
+        var errors = [];
+        var warnings = [];
+        var explanations = [];
+        var opensBlock = false;
+
+        if (trimmed === '') {
+          return {
+            lineNum: lineNum,
+            raw: rawLine,
+            status: 'info',
+            stateLabel: 'Línea en blanco',
+            explanation: 'Espacio visual para separar bloques y hacer el código más fácil de leer.',
+            opensBlock: false
+          };
+        }
+
+        if (trimmed[0] === '#') {
+          return {
+            lineNum: lineNum,
+            raw: rawLine,
+            status: 'info',
+            stateLabel: 'Comentario',
+            explanation: 'Nota explicativa para humanos: "' + trimmed.slice(1).trim() + '". Python ignora esta línea al ejecutar.',
+            opensBlock: false
+          };
+        }
+
+        // Revisar si faltó sangría tras línea previa con :
+        if (expectIndent && indent === 0) {
+          errors.push('Falta sangría (4 espacios) al inicio de esta línea porque la línea anterior terminó con dos puntos (:).');
+        }
+
+        // Comillas sin cerrar
+        var quoteErr = hasUnclosedQuotes(rawLine);
+        if (quoteErr) errors.push(quoteErr);
+
+        // Paréntesis / corchetes desbalanceados
+        var bracketErr = checkBracketsBalance(rawLine);
+        if (bracketErr) errors.push(bracketErr);
+
+        // Errores típicos de escritura de palabras clave
+        if (/^pritn\b/i.test(trimmed)) errors.push('Error de escritura: escribiste "pritn" en lugar de "print".');
+        if (/^improt\b/i.test(trimmed)) errors.push('Error de escritura: escribiste "improt" en lugar de "import".');
+        if (/^dfe\b/i.test(trimmed)) errors.push('Error de escritura: escribiste "dfe" en lugar de "def".');
+        if (/^elfi\b/i.test(trimmed)) errors.push('Error de escritura: escribiste "elfi" en lugar de "elif".');
+        if (/^esle\b/i.test(trimmed)) errors.push('Error de escritura: escribiste "esle" en lugar de "else".');
+
+        // Remover comentario al final para analizar la instrucción
+        var cIdx = findCommentIndex(trimmed);
+        var stmt = cIdx >= 0 ? trimmed.slice(0, cIdx).trim() : trimmed;
+
+        // Análisis semántico por estructura
+        if (/^from\s+([a-zA-Z_][\w.]*)\s+import\s+(.+)$/.test(stmt)) {
+          var mFrom = stmt.match(/^from\s+([a-zA-Z_][\w.]*)\s+import\s+(.+)$/);
+          explanations.push('Importa específicamente "' + mFrom[2] + '" desde la librería "' + mFrom[1] + '" para usar herramientas listas.');
+        } else if (/^import\s+(.+)$/.test(stmt)) {
+          var mImp = stmt.match(/^import\s+(.+)$/);
+          explanations.push('Carga la librería "' + mImp[1] + '" para aprovechar sus funciones en este programa.');
+        } else if (/^def\s+([a-zA-Z_]\w*)\s*\(([^)]*)\)\s*:?$/.test(stmt)) {
+          var mDef = stmt.match(/^def\s+([a-zA-Z_]\w*)\s*\(([^)]*)\)\s*:?$/);
+          if (stmt.slice(-1) !== ':') {
+            errors.push('Faltan los dos puntos (:) al final de la definición de la función "def".');
+          } else {
+            opensBlock = true;
+          }
+          var params = mDef[2].trim() ? 'recibiendo (' + mDef[2].trim() + ')' : 'sin parámetros';
+          explanations.push('Define la función "' + mDef[1] + '" ' + params + '. Los dos puntos abren su bloque interno.');
+        } else if (/^return\b(.*)$/.test(stmt)) {
+          var retVal = stmt.replace(/^return\b/, '').trim();
+          explanations.push(retVal ? 'Devuelve el resultado "' + retVal + '" hacia quien llamó a esta función.' : 'Termina la función sin devolver ningún valor.');
+        } else if (/^(if|elif)\s+(.+)$/.test(stmt)) {
+          var mIf = stmt.match(/^(if|elif)\s+(.+)$/);
+          var kwWord = mIf[1] === 'if' ? 'Si se cumple' : 'Si no, y además se cumple';
+          var cond = mIf[2];
+          if (cond.slice(-1) !== ':') {
+            errors.push('Faltan los dos puntos (:) al final de la condición "' + mIf[1] + '".');
+          } else {
+            cond = cond.slice(0, -1).trim();
+            opensBlock = true;
+          }
+          if (/[^=!<>]=[^=]/.test(cond)) {
+            errors.push('Usaste un solo "=" dentro de una condición. Para comparar igualdad debes usar doble "==".');
+          }
+          explanations.push(kwWord + ' que (' + cond + '), ejecuta las líneas con sangría de abajo.');
+        } else if (/^else\s*:?$/.test(stmt)) {
+          if (stmt.slice(-1) !== ':') {
+            errors.push('Faltan los dos puntos (:) después de "else".');
+          } else {
+            opensBlock = true;
+          }
+          explanations.push('Bloque "de lo contrario": se ejecuta si ninguna de las condiciones anteriores fue verdadera.');
+        } else if (/^for\s+(.+?)\s+in\s+(.+?)\s*:?$/.test(stmt)) {
+          var mFor = stmt.match(/^for\s+(.+?)\s+in\s+(.+)$/);
+          var iterable = mFor[2];
+          if (iterable.slice(-1) !== ':') {
+            errors.push('Faltan los dos puntos (:) al final del bucle "for".');
+          } else {
+            iterable = iterable.slice(0, -1).trim();
+            opensBlock = true;
+          }
+          explanations.push('Bucle que toma cada elemento como "' + mFor[1].trim() + '" recorriendo "' + iterable + '".');
+        } else if (/^while\s+(.+)$/.test(stmt)) {
+          var mWhile = stmt.match(/^while\s+(.+)$/);
+          var wCond = mWhile[1];
+          if (wCond.slice(-1) !== ':') {
+            errors.push('Faltan los dos puntos (:) al final del bucle "while".');
+          } else {
+            wCond = wCond.slice(0, -1).trim();
+            opensBlock = true;
+          }
+          if (/[^=!<>]=[^=]/.test(wCond)) {
+            errors.push('En el bucle "while" usaste un solo "=". Para comparar debes usar "==".');
+          }
+          explanations.push('Repite las instrucciones internas mientras la condición "' + wCond + '" siga siendo verdadera.');
+        } else if (/^try\s*:?$/.test(stmt)) {
+          if (stmt.slice(-1) !== ':') errors.push('Faltan los dos puntos (:) después de "try".');
+          else opensBlock = true;
+          explanations.push('Inicia una zona protegida para intentar ejecutar código que podría fallar.');
+        } else if (/^except(?:\s+([a-zA-Z_]\w*))?\s*:?$/.test(stmt)) {
+          var mExc = stmt.match(/^except(?:\s+([a-zA-Z_]\w*))?\s*:?$/);
+          if (stmt.slice(-1) !== ':') errors.push('Faltan los dos puntos (:) al final de "except".');
+          else opensBlock = true;
+          explanations.push(mExc[1] ? 'Captura errores de tipo "' + mExc[1] + '" para evitar que el programa colapse.' : 'Captura cualquier error ocurrido dentro del bloque try.');
+        } else if (/^with\s+open\((.+)\)\s+as\s+([a-zA-Z_]\w*)\s*:?$/.test(stmt)) {
+          var mWith = stmt.match(/^with\s+open\((.+)\)\s+as\s+([a-zA-Z_]\w*)\s*:?$/);
+          if (stmt.slice(-1) !== ':') errors.push('Faltan los dos puntos (:) al final de la línea "with".');
+          else opensBlock = true;
+          explanations.push('Abre el archivo de forma segura bajo el nombre "' + mWith[2] + '" y lo cierra automáticamente al terminar.');
+        } else if (/^print\s*\((.*)\)$/.test(stmt)) {
+          var innerPrint = stmt.match(/^print\s*\((.*)\)$/)[1];
+          if (/^f["']/.test(innerPrint.trim())) {
+            explanations.push('Imprime en pantalla un texto dinámico (f-string) insertando variables dentro de llaves {}.');
+          } else {
+            explanations.push('Muestra en pantalla el contenido: ' + (innerPrint || 'línea vacía') + '.');
+          }
+        } else if (/^([a-zA-Z_]\w*)\.append\((.+)\)$/.test(stmt)) {
+          var mApp = stmt.match(/^([a-zA-Z_]\w*)\.append\((.+)\)$/);
+          explanations.push('Agrega el valor (' + mApp[2] + ') al final de la lista "' + mApp[1] + '".');
+        } else if (/^([a-zA-Z_]\w*)\s*=\s*(.+)$/.test(stmt)) {
+          var mVar = stmt.match(/^([a-zA-Z_]\w*)\s*=\s*(.+)$/);
+          var varName = mVar[1];
+          var val = mVar[2].trim();
+          if (val === '{' || /^\{.*\}$/.test(val)) {
+            if (val === '{') opensBlock = true;
+            explanations.push('Crea el diccionario "' + varName + '" con pares clave-valor entre llaves {}.');
+          } else if (/^\[.*\]$/.test(val)) {
+            explanations.push('Crea la lista "' + varName + '" entre corchetes [] con los elementos ' + val + '.');
+          } else if (/json\.loads\((.+)\)/.test(val)) {
+            explanations.push('Convierte un texto JSON a diccionario Python y lo guarda en "' + varName + '".');
+          } else if (/==/.test(val)) {
+            explanations.push('Compara con == y guarda el resultado lógico (True o False) dentro de "' + varName + '".');
+          } else {
+            explanations.push('Crea o actualiza la variable "' + varName + '" guardando el valor (' + val + ') mediante un solo "=".');
+          }
+        } else if (/^["'][^"']+["']\s*:\s*.+$/.test(stmt)) {
+          explanations.push('Define un par clave-valor dentro de un diccionario.');
+        } else if (stmt === '}' || stmt === ']') {
+          explanations.push('Cierra la colección (' + (stmt === '}' ? 'diccionario' : 'lista') + ') iniciada arriba.');
+        } else {
+          explanations.push('Ejecuta la instrucción "' + stmt + '".');
+        }
+
+        if (cIdx >= 0) {
+          explanations.push('Incluye la nota "' + trimmed.slice(cIdx + 1).trim() + '".');
+        }
+
+        var status = errors.length ? 'error' : (warnings.length ? 'warning' : 'ok');
+        var stateLabel = errors.length ? 'Error detectado' : (warnings.length ? 'Sugerencia' : 'Línea válida');
+        var finalText = errors.length
+          ? errors.join(' ') + (explanations.length ? ' Intención detectada: ' + explanations.join(' ') : '')
+          : explanations.join(' ');
+
+        return {
+          lineNum: lineNum,
+          raw: rawLine,
+          status: status,
+          stateLabel: stateLabel,
+          explanation: finalText,
+          opensBlock: opensBlock
+        };
+      }
+
+      function analyzeAndExplainCode() {
+        var source = codeEditorInput.value;
+        if (!source.trim()) {
+          analysisOutput.innerHTML =
+            '<div class="analysis-summary has-errors">' +
+              '<div class="summary-title state-warn">El editor está vacío. Escribe código Python o carga un ejemplo para analizarlo.</div>' +
+            '</div>';
+          speakText('El editor está vacío. Carga un ejemplo del curso o pega tu código Python para analizarlo.', true);
+          return;
+        }
+
+        var lines = source.split('\n');
+        var results = [];
+        var expectIndent = false;
+        var errorCount = 0;
+        var activeLinesCount = 0;
+
+        for (var i = 0; i < lines.length; i++) {
+          var res = analyzeSingleLine(lines[i], i + 1, expectIndent);
+          results.push(res);
+          if (res.status === 'error') errorCount++;
+          if (res.raw.trim() && res.raw.trim()[0] !== '#') activeLinesCount++;
+          expectIndent = res.opensBlock;
+        }
+
+        // Resumen superior
+        var summaryClass = errorCount > 0 ? 'analysis-summary has-errors' : 'analysis-summary is-ok';
+        var summaryIcon = errorCount > 0
+          ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
+          : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+        var summaryText = errorCount > 0
+          ? 'Se detectaron ' + errorCount + (errorCount === 1 ? ' error de sintaxis' : ' errores de sintaxis') + ' por corregir'
+          : 'Sintaxis correcta: sin errores detectados';
+
+        var cardsHtml = results.map(function (r) {
+          var cardCls = 'line-card' + (r.status === 'error' ? ' is-error' : (r.status === 'warning' ? ' is-warning' : ''));
+          var labelCls = r.status === 'error' ? 'state-err' : (r.status === 'warning' ? 'state-warn' : (r.status === 'info' ? 'state-info' : 'state-ok'));
+          return (
+            '<div class="' + cardCls + '">' +
+              '<div class="line-badge-col">Línea ' + r.lineNum + '</div>' +
+              '<div class="line-code-col">' + (r.raw.trim() ? highlightPythonLine(r.raw) : '<span style="color:var(--text-muted)">(vacía)</span>') + '</div>' +
+              '<div class="line-explain-col">' +
+                '<div class="line-state-label ' + labelCls + '">' + escapeHtml(r.stateLabel) + '</div>' +
+                '<div>' + escapeHtml(r.explanation) + '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        analysisOutput.innerHTML =
+          '<div class="' + summaryClass + '">' +
+            '<div class="summary-title ' + (errorCount > 0 ? 'state-warn' : 'state-ok') + '">' + summaryIcon + '<span>' + summaryText + '</span></div>' +
+            '<div class="summary-stats">' + lines.length + ' líneas totales · ' + activeLinesCount + ' ejecutables · ' + errorCount + ' errores</div>' +
+          '</div>' +
+          '<div class="line-cards">' + cardsHtml + '</div>';
+
+        // Construir narración natural en español para el Avatar
+        var speechParts = [];
+        if (errorCount > 0) {
+          speechParts.push('Revisé tu código de ' + lines.length + ' líneas y encontré ' + errorCount + (errorCount === 1 ? ' error de sintaxis.' : ' errores de sintaxis.'));
+          results.forEach(function (r) {
+            if (r.status === 'error') {
+              speechParts.push('En la línea ' + r.lineNum + ': ' + r.explanation);
+            }
+          });
+        } else {
+          speechParts.push('¡Excelente! Tu código de ' + activeLinesCount + ' líneas activas tiene una sintaxis correcta.');
+          var spokenCount = 0;
+          results.forEach(function (r) {
+            if (r.status === 'ok' && spokenCount < 5) {
+              speechParts.push('Línea ' + r.lineNum + ': ' + r.explanation);
+              spokenCount++;
+            }
+          });
+          if (activeLinesCount > 5) {
+            speechParts.push('Tienes el detalle completo de todas las líneas justo debajo en pantalla.');
+          }
+        }
+
+        speakText(speechParts.join(' '), errorCount > 0);
+      }
+
+      analyzeCodeBtn.addEventListener('click', analyzeAndExplainCode);
+
+      loadDayExampleBtn.addEventListener('click', function () {
+        codeEditorInput.value = COURSE_DAYS[currentDay - 1].code;
+        syncEditorGutter();
+        analyzeAndExplainCode();
+      });
+
+      loadBugExampleBtn.addEventListener('click', function () {
+        codeEditorInput.value = [
+          'usuario = "Carlos"',
+          'puntos = 85',
+          'if puntos = 85',
+          'print("Nivel alcanzado: " + usuario)',
+          'pritn("Falta cerrar comillas)'
+        ].join('\n');
+        syncEditorGutter();
+        analyzeAndExplainCode();
+      });
+
+      clearEditorBtn.addEventListener('click', function () {
+        codeEditorInput.value = '';
+        syncEditorGutter();
+        analysisOutput.innerHTML = '';
+        stopSpeech();
+      });
+
+      /* =========================================================
+         MÓDULO 3: MODO EXAMEN / QUIZ INTERACTIVO
+         ========================================================= */
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function initQuizForDay(dayNum, shouldScrollAndSpeak) {
+        var rawQuestions = QUIZ_BANK[dayNum] || QUIZ_BANK[1];
+        quizQuestions = shuffleArray(rawQuestions).map(function (q) {
+          var correctText = q.options[q.correct];
+          var mixedOptions = shuffleArray(q.options);
+          return {
+            question: q.question,
+            code: q.code,
+            options: mixedOptions,
+            correctIndex: mixedOptions.indexOf(correctText),
+            explanation: q.explanation
+          };
+        });
+
+        quizIndex = 0;
+        quizScore = 0;
+        quizAnswered = false;
+
+        quizDayTitle.textContent = 'Examen del Día ' + dayNum + ' — ' + COURSE_DAYS[dayNum - 1].shortTopic;
+        quizQuestionArea.style.display = 'block';
+        quizSummaryPanel.style.display = 'none';
+        renderQuizQuestion();
+
+        if (shouldScrollAndSpeak) {
+          document.getElementById('modo-examen').scrollIntoView({ behavior: 'smooth' });
+          speakText('Iniciamos el examen del día ' + dayNum + '. ' + quizQuestions[0].question, false);
+        }
+      }
+
+      function renderQuizQuestion() {
+        var q = quizQuestions[quizIndex];
+        quizAnswered = false;
+        quizProgressMeta.textContent = 'Pregunta ' + (quizIndex + 1) + ' de ' + quizQuestions.length;
+        quizScoreMeta.textContent = 'Puntaje: ' + quizScore + ' / ' + quizQuestions.length;
+        quizQuestionText.textContent = q.question;
+
+        if (q.code) {
+          quizCodeSnippet.style.display = 'block';
+          quizCodeSnippet.innerHTML = q.code.split('\n').map(highlightPythonLine).join('\n');
+        } else {
+          quizCodeSnippet.style.display = 'none';
+        }
+
+        quizFeedback.className = 'quiz-feedback';
+        quizOptions.innerHTML = '';
+
+        var letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach(function (optText, idx) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-option';
+          btn.innerHTML = '<span class="option-letter">' + letters[idx] + '</span><span>' + escapeHtml(optText) + '</span>';
+          btn.addEventListener('click', function () {
+            handleQuizAnswer(idx);
+          });
+          quizOptions.appendChild(btn);
+        });
+      }
+
+      function handleQuizAnswer(selectedIdx) {
+        if (quizAnswered) return;
+        quizAnswered = true;
+
+        var q = quizQuestions[quizIndex];
+        var isRight = selectedIdx === q.correctIndex;
+        if (isRight) quizScore++;
+
+        var buttons = quizOptions.querySelectorAll('.quiz-option');
+        for (var i = 0; i < buttons.length; i++) {
+          buttons[i].disabled = true;
+          if (i === q.correctIndex) buttons[i].classList.add('is-correct');
+          else if (i === selectedIdx && !isRight) buttons[i].classList.add('is-wrong');
+        }
+
+        quizScoreMeta.textContent = 'Puntaje: ' + quizScore + ' / ' + quizQuestions.length;
+        quizFeedback.className = 'quiz-feedback is-visible ' + (isRight ? 'is-correct' : 'is-wrong');
+        quizFeedbackHead.textContent = isRight ? '✓ ¡Respuesta correcta!' : '✕ Respuesta incorrecta';
+        quizFeedbackBody.textContent = q.explanation;
+        quizNextBtn.textContent = quizIndex + 1 < quizQuestions.length ? 'Siguiente pregunta' : 'Ver resultado final';
+
+        var spokenFeedback = (isRight ? '¡Correcto! ' : 'No exactamente. ') + q.explanation;
+        speakText(spokenFeedback, !isRight);
+      }
+
+      quizNextBtn.addEventListener('click', function () {
+        if (quizIndex + 1 < quizQuestions.length) {
+          quizIndex++;
+          renderQuizQuestion();
+        } else {
+          showQuizSummary();
+        }
+      });
+
+      function showQuizSummary() {
+        quizQuestionArea.style.display = 'none';
+        quizSummaryPanel.style.display = 'block';
+        quizFinalScore.textContent = quizScore + ' / ' + quizQuestions.length;
+
+        var passed = quizScore >= Math.ceil(quizQuestions.length * 0.75);
+        if (passed && completedDays.indexOf(currentDay) === -1) {
+          completedDays.push(currentDay);
+          saveProgress();
+          updateHeaderProgress();
+          renderDaysStrip();
+          renderCurrentDay();
+        }
+
+        var msg = passed
+          ? 'Excelente dominio del Día ' + currentDay + '. Este módulo quedó marcado como completado en tu progreso.'
+          : 'Buen intento. Repasa la traducción de símbolos del Día ' + currentDay + ' y vuelve a intentarlo.';
+        quizFinalMessage.textContent = msg;
+        quizNextDayBtn.style.display = currentDay < COURSE_DAYS.length ? 'inline-flex' : 'none';
+
+        speakText('Terminaste la ronda con ' + quizScore + ' de ' + quizQuestions.length + ' aciertos. ' + msg, !passed);
+      }
+
+      startQuizBtn.addEventListener('click', function () {
+        initQuizForDay(currentDay, true);
+      });
+      dayToQuizBtn.addEventListener('click', function () {
+        initQuizForDay(currentDay, true);
+      });
+      heroQuizBtn.addEventListener('click', function () {
+        initQuizForDay(currentDay, true);
+      });
+      quizRetryBtn.addEventListener('click', function () {
+        initQuizForDay(currentDay, true);
+      });
+      quizNextDayBtn.addEventListener('click', function () {
+        if (currentDay < COURSE_DAYS.length) {
+          selectDay(currentDay + 1);
+          initQuizForDay(currentDay, true);
+        }
+      });
+
+      /* =========================================================
+         INICIALIZACIÓN INMEDIATA (VISIBLE PARA RASTREADORES)
+         ========================================================= */
+      updateHeaderProgress();
+      renderDaysStrip();
+      renderCurrentDay();
+      codeEditorInput.value = COURSE_DAYS[0].code;
+      syncEditorGutter();
+      initQuizForDay(1, false);
+    })();
+  </script>
+</body>
+</html>
